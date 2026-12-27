@@ -1,0 +1,8 @@
+* { font-family: Inter, sans-serif; font-size: 13px; border: none; min-height: 0; }
+window#waybar { background: rgba(18,22,38,0.72); border: 1px solid rgba(140,160,255,0.22); border-radius: 18px; color: #e6e9ff; }
+#custom-menu, #custom-nexshare, #custom-install, #clock, #network, #pulseaudio, #battery, #custom-power, #tray { padding: 0 12px; margin: 6px 0; border-radius: 12px; background: rgba(255,255,255,0.06); transition: background 150ms; }
+#custom-menu { color: #7de2ff; margin-left: 8px; }
+#custom-install { background: linear-gradient(90deg,#4f7cff,#8b5cf6); }
+#custom-power { margin-right: 8px; }
+#taskbar button { padding: 0 8px; margin: 5px 1px; border-radius: 10px; }
+#taskbar button.active { background: rgba(125,226,255,0.18); }

@@ -1,0 +1,17 @@
+calamares
+calamares-settings-debian
+cryptsetup
+cryptsetup-initramfs
+parted
+dosfstools
+e2fsprogs
+squashfs-tools
+rsync
+os-prober
+efibootmgr
+grub-common
+grub2-common
+grub-pc-bin
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed

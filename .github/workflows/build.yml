@@ -1,0 +1,41 @@
+name: build-image
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Build image in Debian 13
+        run: ./scripts/docker-build.sh
+      - name: Boot test in QEMU
+        id: boot
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 ovmf xorriso imagemagick
+          sudo chmod 666 /dev/kvm || true
+          sudo chown -R "$USER" out
+          python3 scripts/boot-test.py out/nexora.img out/test
+      - name: Publish release (raw .img, not zipped)
+        if: always() && hashFiles('out/nexora.img') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BOOT: ${{ steps.boot.outcome }}
+        run: |
+          sudo chown -R "$USER" out
+          for f in out/test/*.ppm; do [ -e "$f" ] && convert "$f" "${f%.ppm}.png"; done
+          size=$(stat -c %s out/nexora.img)
+          [ "$size" -lt 2147483648 ] || { echo "image is $size bytes, over GitHub's 2 GiB asset limit"; exit 1; }
+          tag="v0.1.0-build${GITHUB_RUN_NUMBER}"
+          assets=(out/nexora.img out/nexora.img.sha256)
+          for f in out/test/*.png out/test/bench-serial.log; do [ -e "$f" ] && assets+=("$f"); done
+          gh release create "$tag" "${assets[@]}" --prerelease \
+            --title "Nexora OS $tag (boot test: $BOOT)" \
+            --notes "Raw hybrid live image. RAM report: bench-serial.log. Boot test result: $BOOT."

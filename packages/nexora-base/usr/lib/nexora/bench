@@ -1,0 +1,19 @@
+#!/bin/sh
+# Runs only with "nexora.bench" on the kernel command line. Reports to serial.
+sleep "${1:-120}"
+exec > /dev/ttyS0 2>&1
+echo NEXORA-BENCH-BEGIN
+grep PRETTY /etc/os-release
+uname -r
+echo "cpus=$(nproc) virt=$(systemd-detect-virt)"
+awk '/^MemTotal/{t=$2}/^MemAvailable/{a=$2}/^Shmem:/{s=$2}END{printf "mem_total_mib=%d used_mib=%d shmem_mib=%d\n",t/1024,(t-a)/1024,s/1024}' /proc/meminfo
+free -m
+echo "-- top processes by RSS (KiB)"
+ps -eo rss,comm --sort=-rss | head -25
+echo "-- running services"
+systemctl list-units --type=service --state=running --no-legend --plain | awk '{print $1}'
+echo "-- failed units"
+systemctl --failed --no-legend --plain
+for p in labwc waybar; do pgrep -x "$p" >/dev/null && echo "OK $p running" || echo "FAIL $p not running"; done
+nft list table inet nexora >/dev/null 2>&1 && echo "OK firewall loaded" || echo "FAIL firewall not loaded"
+echo NEXORA-BENCH-END

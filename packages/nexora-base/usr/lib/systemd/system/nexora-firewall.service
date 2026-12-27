@@ -1,0 +1,14 @@
+[Unit]
+Description=Nexora firewall
+DefaultDependencies=no
+Before=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/nexora/nftables.conf
+ExecStop=/usr/sbin/nft delete table inet nexora
+
+[Install]
+WantedBy=sysinit.target

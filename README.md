@@ -1,1 +1,16 @@
-# nexora-os
+# Nexora OS
+
+A lightweight desktop distribution built on Debian 13 "trixie". Name and branding are placeholders you can change.
+
+## Get the image
+- **GitHub Actions**: push to `main` (or run the `build-image` workflow). The release page gets `nexora.img`.
+- **Any Linux with Docker**: `sudo ./scripts/docker-build.sh` writes `out/nexora.img`.
+
+## Use it
+- USB stick: `sudo dd if=nexora.img of=/dev/sdX bs=4M status=progress conv=fsync` (erases the stick).
+- VirtualBox: `VBoxManage convertfromraw nexora.img nexora.vdi`, or rename a copy to `.iso` and attach as optical disk.
+- VMware: rename a copy to `.iso` and attach as CD/DVD.
+
+Shortcuts: Super+Space apps, Super+Enter terminal, Super+E files, Super+L lock, Super+1..4 workspaces.
+
+See `docs/STATUS.md` for what works and what does not.

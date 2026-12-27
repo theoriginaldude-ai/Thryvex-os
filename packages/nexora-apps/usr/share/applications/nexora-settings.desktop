@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Exec=nexora-settings
+Icon=preferences-system
+Categories=System;
+Terminal=false

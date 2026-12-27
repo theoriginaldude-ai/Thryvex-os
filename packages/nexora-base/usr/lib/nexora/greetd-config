@@ -1,0 +1,13 @@
+#!/bin/sh
+# Writes the greetd config at boot: autologin only on live media.
+set -eu
+out=${1:-/run/nexora/greetd.toml}
+cmdline=${2:-/proc/cmdline}
+mkdir -p "$(dirname "$out")"
+{
+  printf '[terminal]\nvt = 7\n\n[default_session]\n'
+  printf 'command = "/usr/bin/tuigreet --time --remember --cmd /usr/lib/nexora/session"\nuser = "_greetd"\n'
+  if grep -qw 'boot=live' "$cmdline"; then
+    printf '\n[initial_session]\ncommand = "/usr/lib/nexora/session"\nuser = "nexora"\n'
+  fi
+} > "$out"

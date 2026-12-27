@@ -1,0 +1,6 @@
+#!/bin/sh
+export XDG_CURRENT_DESKTOP=labwc:wlroots XDG_SESSION_TYPE=wayland
+export MOZ_ENABLE_WAYLAND=1
+# Virtual machines often have no usable 3D: allow software rendering.
+if systemd-detect-virt -q; then export WLR_RENDERER_ALLOW_SOFTWARE=1 WLR_NO_HARDWARE_CURSORS=1; fi
+exec labwc -C /etc/nexora/labwc

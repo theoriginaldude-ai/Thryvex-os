@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Dashboard
+Exec=nexora-dashboard
+Icon=utilities-system-monitor
+Categories=System;
+Terminal=false

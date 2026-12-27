@@ -1,0 +1,3 @@
+Original Nexora code and artwork: GNU GPL version 3 or later (see /usr/share/common-licenses/GPL-3 on Debian).
+LocalSend is Apache-2.0, (c) its authors: https://github.com/localsend/localsend
+Bundled Debian packages keep their own licenses in /usr/share/doc/*/copyright.

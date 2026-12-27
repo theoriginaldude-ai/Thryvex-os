@@ -1,0 +1,35 @@
+#!/usr/bin/python3
+"""Pick a transport for NexShare: local network first, Bluetooth when there is none."""
+import os
+import subprocess
+import sys
+
+# Container, VPN and virtual bridge links cannot reach nearby devices.
+IGNORED = ("lo", "docker", "podman", "veth", "virbr", "br-", "tun", "tap", "wg")
+
+
+def has_lan(addr_output):
+    """addr_output is the text of `ip -o addr show scope global`."""
+    for line in addr_output.splitlines():
+        fields = line.split()
+        if len(fields) > 1 and not fields[1].startswith(IGNORED):
+            return True
+    return False
+
+
+def choose(addr_output, paths):
+    """Return the command to run, or None if no transport can take these paths."""
+    if has_lan(addr_output):
+        return ["localsend_app", *paths]
+    if paths and not any(os.path.isdir(p) for p in paths):
+        return ["blueman-sendto", *paths]
+    return None
+
+
+if __name__ == "__main__":
+    addrs = subprocess.run(["ip", "-o", "addr", "show", "scope", "global"], capture_output=True, text=True).stdout
+    cmd = choose(addrs, sys.argv[1:])
+    if cmd is None:
+        subprocess.run(["notify-send", "NexShare", "No local network. Folders cannot be sent over Bluetooth."])
+        sys.exit(1)
+    os.execvp(cmd[0], cmd)

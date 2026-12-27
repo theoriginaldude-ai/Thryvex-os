@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=CyberDeck
+Exec=nexora-cyberdeck
+Icon=security-high
+Categories=System;
+Terminal=false

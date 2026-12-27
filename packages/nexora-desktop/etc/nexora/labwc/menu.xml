@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<openbox_menu>
+  <menu id="root-menu" label="Nexora">
+    <item label="Terminal"><action name="Execute" command="kitty"/></item>
+    <item label="Files"><action name="Execute" command="thunar"/></item>
+    <item label="Applications"><action name="Execute" command="fuzzel --config /etc/nexora/fuzzel/fuzzel.ini"/></item>
+    <item label="Settings"><action name="Execute" command="nexora-settings"/></item>
+    <separator/>
+    <item label="Lock"><action name="Execute" command="swaylock -f -C /etc/nexora/swaylock.conf"/></item>
+    <item label="Log out"><action name="Exit"/></item>
+    <item label="Restart"><action name="Execute" command="systemctl reboot"/></item>
+    <item label="Shut down"><action name="Execute" command="systemctl poweroff"/></item>
+  </menu>
+</openbox_menu>

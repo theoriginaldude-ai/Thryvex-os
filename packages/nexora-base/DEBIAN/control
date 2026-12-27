@@ -1,0 +1,9 @@
+Package: nexora-base
+Version: 0.1.0
+Architecture: all
+Maintainer: Nexora OS <maintainers@nexora.invalid>
+Depends: nftables, unattended-upgrades
+Section: metapackages
+Priority: optional
+Description: Nexora OS base configuration
+ Firewall, automatic security updates and live session login.
