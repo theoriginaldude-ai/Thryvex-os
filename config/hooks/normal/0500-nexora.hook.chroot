@@ -12,6 +12,9 @@ VERSION_CODENAME=trixie
 ID=nexora
 ID_LIKE=debian
 OS
+# live-build turns /etc/os-release into a regular copy: keep its build fields, restore the link.
+grep -E '^(IMAGE_ID|BUILD_ID)=' /etc/os-release >> /usr/lib/os-release || true
+ln -sfn ../usr/lib/os-release /etc/os-release
 printf 'Nexora OS 0.1 \\n \\l\n' > /etc/issue
 systemctl enable nexora-firewall.service nexora-bench.service greetd.service NetworkManager.service
 systemctl set-default graphical.target
@@ -25,3 +28,6 @@ if [ -f /etc/calamares/settings.conf ]; then
   sed -i 's/Debian GNU\/Linux/Nexora OS/g; s/^\( *\(productName\|shortProductName\|bootloaderEntryName\):\).*/\1 Nexora OS/' /etc/calamares/branding/nexora/branding.desc
   sed -i 's/^branding:.*/branding: nexora/' /etc/calamares/settings.conf
 fi
+# Installer launcher name, and an offline bootloader step (Debian's expects a package pool on the medium).
+sed -i 's/^Name=Install Debian$/Name=Install Nexora OS/; /^Name\[/d' /usr/share/applications/calamares-install-debian.desktop
+install -m 755 /usr/lib/nexora/calamares-bootloader-config /usr/share/calamares/helpers/calamares-bootloader-config

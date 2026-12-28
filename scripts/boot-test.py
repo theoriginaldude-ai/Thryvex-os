@@ -49,14 +49,22 @@ def bench():
                             "-drive", f"file={IMG},format=raw,media=cdrom,readonly=on"])
     log = f"{OUT}/bench-serial.log"
     ok = False
-    deadline = time.time() + 900
+    taken = set()
+    deadline = time.time() + 1500
     while time.time() < deadline and p.poll() is None:
-        if os.path.exists(log) and "NEXORA-BENCH-END" in open(log, errors="replace").read():
+        text = open(log, errors="replace").read() if os.path.exists(log) else ""
+        if "NEXORA-BENCH-END" in text and "desktop" not in taken:
+            taken.add("desktop")
+            screenshot(mon, f"{OUT}/desktop.ppm")
+        for line in text.split("\n")[:-1]:
+            name = line.strip().removeprefix("NEXORA-SHOT ")
+            if line.startswith("NEXORA-SHOT ") and name not in taken:
+                taken.add(name)
+                screenshot(mon, f"{OUT}/app-{name}.ppm")
+        if "NEXORA-APPS-END" in text:
             ok = True
             break
-        time.sleep(5)
-    if p.poll() is None:
-        screenshot(mon, f"{OUT}/desktop.ppm")
+        time.sleep(2)
     p.kill()
     return ok
 
@@ -80,6 +88,6 @@ ovmf = next((f for f in ("/usr/share/ovmf/OVMF.fd", "/usr/share/qemu/OVMF.fd") i
 if ovmf:
     firmware_boot("uefi", ["-bios", ovmf])
 report = open(f"{OUT}/bench-serial.log", errors="replace").read() if os.path.exists(f"{OUT}/bench-serial.log") else ""
-print(report[-6000:])
+print(report[-9000:])
 if not ok or "FAIL " in report:
     sys.exit("boot test failed")

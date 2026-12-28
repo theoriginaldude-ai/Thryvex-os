@@ -7,7 +7,7 @@
   "custom/menu": { "format": "◆ Apps", "tooltip": false, "on-click": "fuzzel --config /etc/nexora/fuzzel/fuzzel.ini" },
   "wlr/taskbar": { "format": "{icon}", "icon-size": 24, "on-click": "activate" },
   "custom/nexshare": { "format": "⇅ Share", "tooltip-format": "NexShare", "on-click": "localsend_app" },
-  "custom/install": { "exec-if": "test -d /run/live/medium", "exec": "echo Install Nexora", "interval": "once", "on-click": "sh -c 'if command -v install-debian >/dev/null; then exec install-debian; else exec sudo -E calamares; fi'" },
+  "custom/install": { "exec-if": "test -d /run/live/medium", "exec": "echo Install Nexora", "interval": "once", "on-click": "calamares-install-debian" },
   "clock": { "format": "{:%a %d %b   %H:%M}" },
   "network": { "format-wifi": "Wi-Fi {signalStrength}%", "format-ethernet": "Wired", "format-disconnected": "Offline", "on-click": "nm-connection-editor", "interval": 10 },
   "pulseaudio": { "format": "Vol {volume}%", "format-muted": "Muted", "on-click": "pavucontrol" },

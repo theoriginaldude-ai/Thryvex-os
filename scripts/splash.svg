@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#080a14"/>
+  <path d="M0 540 C200 470 380 620 560 520 S760 450 800 470" fill="none" stroke="#4f7cff" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M110 60 L150 100 L110 140 L70 100 Z" fill="#7de2ff"/>
+  <text x="180" y="100" font-family="DejaVu Sans" font-size="48" font-weight="bold" fill="#e6e9ff">Nexora OS</text>
+  <text x="182" y="135" font-family="DejaVu Sans" font-size="20" fill="#8d93b8">0.1, based on Debian 13</text>
+</svg>

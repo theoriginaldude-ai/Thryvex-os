@@ -16,3 +16,4 @@ config/common
 config/source
 __pycache__/
 packages/nexora-desktop/usr/share/nexora/wallpaper.png
+config/includes.chroot_after_packages/usr/share/nexora/grub/

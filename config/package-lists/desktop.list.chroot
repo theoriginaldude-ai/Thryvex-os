@@ -43,3 +43,4 @@ fonts-noto-color-emoji
 python3-gi
 gir1.2-gtk-3.0
 pkexec
+x11-xserver-utils

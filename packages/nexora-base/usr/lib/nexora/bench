@@ -16,4 +16,28 @@ echo "-- failed units"
 systemctl --failed --no-legend --plain
 for p in labwc waybar; do pgrep -x "$p" >/dev/null && echo "OK $p running" || echo "FAIL $p not running"; done
 nft list table inet nexora >/dev/null 2>&1 && echo "OK firewall loaded" || echo "FAIL firewall not loaded"
+grep -q '^ID=nexora' /etc/os-release && echo "OK identity" || echo "FAIL identity is not Nexora"
 echo NEXORA-BENCH-END
+
+# Open real applications in the live session, one at a time, for screenshots.
+sleep 15
+session_env=$(tr '\0' '\n' < "/proc/$(pgrep -xo waybar)/environ" |
+  grep -E '^(WAYLAND_DISPLAY|DISPLAY|XDG_RUNTIME_DIR|DBUS_SESSION_BUS_ADDRESS|XDG_CURRENT_DESKTOP|XDG_SESSION_TYPE|HOME|PATH)=')
+used() { awk '/^MemTotal/{t=$2}/^MemAvailable/{a=$2}END{printf "%d", (t-a)/1024}' /proc/meminfo; }
+for entry in "terminal|kitty|-x kitty" "cyberdeck|nexora-cyberdeck|-f bin/nexora-cyberdeck" \
+             "files|thunar|-x thunar" "nexshare|localsend_app|-x localsend_app" \
+             "installer|calamares-install-debian|-x calamares"; do
+  name=${entry%%|*}; rest=${entry#*|}; cmd=${rest%%|*}; match=${rest#*|}
+  runuser -u nexora -- env $session_env "$cmd" >"/tmp/$name.log" 2>&1 &
+  sleep 40
+  if pgrep $match >/dev/null; then
+    echo "OK app $name running, used_mib=$(used)"
+  else
+    echo "FAIL app $name not running"; tail -8 "/tmp/$name.log"
+  fi
+  echo "NEXORA-SHOT $name"
+  sleep 8
+  pkill $match || true
+  sleep 3
+done
+echo NEXORA-APPS-END
