@@ -1,8 +1,0 @@
-Package: nexora-desktop
-Version: 0.1.0
-Architecture: all
-Maintainer: Nexora OS <maintainers@nexora.invalid>
-Depends: labwc, waybar, fuzzel, mako-notifier, swaybg, swaylock, swayidle
-Section: metapackages
-Priority: optional
-Description: Nexora dark Wayland desktop based on labwc

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build nexora.img. Run as root on Debian 13, or: ./scripts/docker-build.sh
+# Build thryvex.img. Run as root on Debian 13, or: ./scripts/docker-build.sh
 set -euo pipefail
 cd "$(dirname "$0")"
 LS_VER=1.19.0
@@ -19,13 +19,13 @@ ver=$(dpkg-deb -f cache/dl/localsend.deb Version)
 rm -f config/packages.chroot/*.deb
 cp cache/dl/localsend.deb "config/packages.chroot/localsend_${ver}_amd64.deb"
 
-mkdir -p packages/nexora-desktop/usr/share/nexora
-rsvg-convert scripts/wallpaper.svg -o packages/nexora-desktop/usr/share/nexora/wallpaper.png
+mkdir -p packages/thryvex-desktop/usr/share/thryvex
+rsvg-convert scripts/wallpaper.svg -o packages/thryvex-desktop/usr/share/thryvex/wallpaper.png
 ./scripts/build-debs.sh config/packages.chroot
 
 # GRUB packages for the installer (the two conflict, so they are carried, not preinstalled).
 # Fixed file names mean a rebuild overwrites the previous download.
-grubdir=config/includes.chroot_after_packages/usr/share/nexora/grub
+grubdir=config/includes.chroot_after_packages/usr/share/thryvex/grub
 for pair in bios:grub-pc efi:grub-efi-amd64; do
   fresh=$(mktemp -d)
   chmod 755 "$fresh"
@@ -41,16 +41,16 @@ lb build
 # Prove each bootloader installs inside the built system with no package sources at all.
 for kind in bios efi; do
   chroot chroot sh -c "apt-get -s -o Dir::Etc::SourceList=/dev/null -o Dir::Etc::SourceParts=/dev/null \
-    install /usr/share/nexora/grub/$kind/*.deb" | grep '^Inst grub'
+    install /usr/share/thryvex/grub/$kind/*.deb" | grep '^Inst grub'
 done
 img=$(ls -1 live-image-amd64*.iso | head -1)
 # Our own boot menu artwork, keeping both BIOS and UEFI boot records.
 rsvg-convert -w 640 -h 480 scripts/splash.svg -o cache/splash-bios.png
 rsvg-convert -w 800 -h 600 scripts/splash.svg -o cache/splash-efi.png
 branded=$(mktemp -d out/branded.XXXXXX)
-xorriso -indev "$img" -outdev "$branded/nexora.img" -boot_image any replay \
+xorriso -indev "$img" -outdev "$branded/thryvex.img" -boot_image any replay \
   -map cache/splash-bios.png /isolinux/splash.png -map cache/splash-efi.png /boot/grub/splash.png
-mv -f "$branded/nexora.img" out/nexora.img
+mv -f "$branded/thryvex.img" out/thryvex.img
 rmdir "$branded"
-( cd out && sha256sum nexora.img > nexora.img.sha256 )
+( cd out && sha256sum thryvex.img > thryvex.img.sha256 )
 ls -lh out/

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Boot out/nexora.img in QEMU, capture screenshots and the in-guest RAM report."""
+"""Boot out/thryvex.img in QEMU, capture screenshots and the in-guest RAM report."""
 import os
 import socket
 import subprocess
@@ -43,9 +43,9 @@ def extract(pattern):
 
 
 def bench():
-    """Direct kernel boot so we can add nexora.bench to the command line."""
+    """Direct kernel boot so we can add thryvex.bench to the command line."""
     p, mon = qemu("bench", ["-kernel", extract("vmlinuz*"), "-initrd", extract("initrd*"),
-                            "-append", "boot=live components username=nexora hostname=nexora nexora.bench console=tty0",
+                            "-append", "boot=live components username=thryvex hostname=thryvex thryvex.bench console=tty0",
                             "-drive", f"file={IMG},format=raw,media=cdrom,readonly=on"])
     log = f"{OUT}/bench-serial.log"
     ok = False
@@ -53,15 +53,15 @@ def bench():
     deadline = time.time() + 1500
     while time.time() < deadline and p.poll() is None:
         text = open(log, errors="replace").read() if os.path.exists(log) else ""
-        if "NEXORA-BENCH-END" in text and "desktop" not in taken:
+        if "THRYVEX-BENCH-END" in text and "desktop" not in taken:
             taken.add("desktop")
             screenshot(mon, f"{OUT}/desktop.ppm")
         for line in text.split("\n")[:-1]:
-            name = line.strip().removeprefix("NEXORA-SHOT ")
-            if line.startswith("NEXORA-SHOT ") and name not in taken:
+            name = line.strip().removeprefix("THRYVEX-SHOT ")
+            if line.startswith("THRYVEX-SHOT ") and name not in taken:
                 taken.add(name)
                 screenshot(mon, f"{OUT}/app-{name}.ppm")
-        if "NEXORA-APPS-END" in text:
+        if "THRYVEX-APPS-END" in text:
             ok = True
             break
         time.sleep(2)

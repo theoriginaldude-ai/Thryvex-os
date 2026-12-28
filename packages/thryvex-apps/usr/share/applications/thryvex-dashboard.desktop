@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Dashboard
+Exec=thryvex-dashboard
+Icon=utilities-system-monitor
+Categories=System;
+Terminal=false

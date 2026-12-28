@@ -1,0 +1,10 @@
+[Unit]
+Description=Thryvex idle memory report
+ConditionKernelCommandLine=thryvex.bench
+After=greetd.service
+
+[Service]
+ExecStart=/usr/lib/thryvex/bench
+
+[Install]
+WantedBy=multi-user.target

@@ -1,8 +1,0 @@
-Package: nexora-apps
-Version: 0.1.0
-Architecture: all
-Maintainer: Nexora OS <maintainers@nexora.invalid>
-Depends: python3, python3-gi, gir1.2-gtk-3.0, pkexec, iproute2, libnotify-bin
-Section: utils
-Priority: optional
-Description: Nexora dashboard, CyberDeck, software center and settings

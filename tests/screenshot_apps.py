@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Render each Nexora window and save a PNG. Run under xvfb-run."""
+"""Render each Thryvex window and save a PNG. Run under xvfb-run."""
 import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "packages/nexora-apps/usr/lib/python3/dist-packages"))
+sys.path.insert(0, os.path.join(ROOT, "packages/thryvex-apps/usr/lib/python3/dist-packages"))
 
 from gi.repository import GLib  # noqa: E402
 
-from nexora import dashboard, settings, store  # noqa: E402
-from nexora.ui import Gdk, Gtk  # noqa: E402
+from thryvex import dashboard, settings, store  # noqa: E402
+from thryvex.ui import Gdk, Gtk  # noqa: E402
 
 name, out = sys.argv[1], sys.argv[2]
 apps = {

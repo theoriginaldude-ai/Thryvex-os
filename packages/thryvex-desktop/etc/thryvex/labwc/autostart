@@ -1,0 +1,8 @@
+xdg-user-dirs-update
+swaybg -m fill -i /usr/share/thryvex/wallpaper.png >/dev/null 2>&1 &
+waybar -c /etc/thryvex/waybar/config.jsonc -s /etc/thryvex/waybar/style.css >/dev/null 2>&1 &
+mako -c /etc/thryvex/mako/config >/dev/null 2>&1 &
+lxpolkit >/dev/null 2>&1 &
+swayidle -w timeout 600 'swaylock -f -C /etc/thryvex/swaylock.conf' before-sleep 'swaylock -f -C /etc/thryvex/swaylock.conf' >/dev/null 2>&1 &
+# NexShare receiving is opt-in to keep idle RAM low.
+[ -e "$HOME/.config/thryvex/nexshare-autostart" ] && localsend_app --hidden >/dev/null 2>&1 &

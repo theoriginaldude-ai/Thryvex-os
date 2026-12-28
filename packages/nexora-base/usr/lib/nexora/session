@@ -1,7 +1,0 @@
-#!/bin/sh
-export XDG_CURRENT_DESKTOP=labwc:wlroots XDG_SESSION_TYPE=wayland
-export MOZ_ENABLE_WAYLAND=1
-# Virtual machines often have no usable 3D: allow software rendering.
-# There, the pixman renderer uses much less memory than emulated OpenGL.
-if systemd-detect-virt -q; then export WLR_RENDERER=pixman WLR_NO_HARDWARE_CURSORS=1; fi
-exec labwc -C /etc/nexora/labwc

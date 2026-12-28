@@ -1,0 +1,9 @@
+Package: thryvex-base
+Version: 0.1.0
+Architecture: all
+Maintainer: Thryvex OS <maintainers@thryvex.invalid>
+Depends: nftables, unattended-upgrades
+Section: metapackages
+Priority: optional
+Description: Thryvex OS base configuration
+ Firewall, automatic security updates and live session login.

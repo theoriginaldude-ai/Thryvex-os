@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Software
+Exec=thryvex-software
+Icon=system-software-install
+Categories=System;
+Terminal=false

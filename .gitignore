@@ -15,5 +15,5 @@ config/chroot
 config/common
 config/source
 __pycache__/
-packages/nexora-desktop/usr/share/nexora/wallpaper.png
-config/includes.chroot_after_packages/usr/share/nexora/grub/
+packages/thryvex-desktop/usr/share/thryvex/wallpaper.png
+config/includes.chroot_after_packages/usr/share/thryvex/grub/

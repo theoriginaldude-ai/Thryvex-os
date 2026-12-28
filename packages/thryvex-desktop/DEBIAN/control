@@ -1,0 +1,8 @@
+Package: thryvex-desktop
+Version: 0.1.0
+Architecture: all
+Maintainer: Thryvex OS <maintainers@thryvex.invalid>
+Depends: labwc, waybar, fuzzel, mako-notifier, swaybg, swaylock, swayidle
+Section: metapackages
+Priority: optional
+Description: Thryvex dark Wayland desktop based on labwc

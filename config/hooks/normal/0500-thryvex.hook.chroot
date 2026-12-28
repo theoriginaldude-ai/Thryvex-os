@@ -1,0 +1,33 @@
+#!/bin/sh
+set -e
+# Identity. ID_LIKE keeps Debian-aware tools working.
+# Divert so base-files point releases do not overwrite the identity.
+dpkg-divert --local --rename --add /usr/lib/os-release
+cat > /usr/lib/os-release <<'OS'
+PRETTY_NAME="Thryvex OS 0.1 (based on Debian 13)"
+NAME="Thryvex OS"
+VERSION_ID="0.1"
+VERSION="0.1 (trixie)"
+VERSION_CODENAME=trixie
+ID=thryvex
+ID_LIKE=debian
+OS
+# live-build turns /etc/os-release into a regular copy: keep its build fields, restore the link.
+grep -E '^(IMAGE_ID|BUILD_ID)=' /etc/os-release >> /usr/lib/os-release || true
+ln -sfn ../usr/lib/os-release /etc/os-release
+printf 'Thryvex OS 0.1 \\n \\l\n' > /etc/issue
+systemctl enable thryvex-firewall.service thryvex-bench.service greetd.service NetworkManager.service
+systemctl set-default graphical.target
+# Bluetooth starts on demand (D-Bus activation), not at boot.
+systemctl disable bluetooth.service 2>/dev/null || true
+printf 'APT::Periodic::Update-Package-Lists "1";\nAPT::Periodic::Unattended-Upgrade "1";\n' > /etc/apt/apt.conf.d/20auto-upgrades
+# Installer branding
+if [ -f /etc/calamares/settings.conf ]; then
+  cp -rn /etc/calamares/branding/debian/. /etc/calamares/branding/thryvex/
+  sed -i 's/^componentName:.*/componentName: thryvex/' /etc/calamares/branding/thryvex/branding.desc
+  sed -i 's/Debian GNU\/Linux/Thryvex OS/g; s/^\( *\(productName\|shortProductName\|bootloaderEntryName\):\).*/\1 Thryvex OS/' /etc/calamares/branding/thryvex/branding.desc
+  sed -i 's/^branding:.*/branding: thryvex/' /etc/calamares/settings.conf
+fi
+# Installer launcher name, and an offline bootloader step (Debian's expects a package pool on the medium).
+sed -i 's/^Name=Install Debian$/Name=Install Thryvex OS/; /^Name\[/d' /usr/share/applications/calamares-install-debian.desktop
+install -m 755 /usr/lib/thryvex/calamares-bootloader-config /usr/share/calamares/helpers/calamares-bootloader-config

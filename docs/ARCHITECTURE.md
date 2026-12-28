@@ -16,7 +16,7 @@ Known trade-off: labwc has no background blur and no window animations. Panels a
 If the glass look matters more than RAM, evaluate Wayfire as a second session.
 
 ## Packages and repository
-Layers: `base.list` (system), `nexora-base`, `nexora-desktop`, `nexora-apps` (our `.deb` files), and optional
-tools from `nexora/catalog.py`, installed on demand. All OS files live in our own paths (`/etc/nexora`) so
+Layers: `base.list` (system), `thryvex-base`, `thryvex-desktop`, `thryvex-apps` (our `.deb` files), and optional
+tools from `thryvex/catalog.py`, installed on demand. All OS files live in our own paths (`/etc/thryvex`) so
 Debian upgrades do not collide with them. `scripts/make-repo.sh` builds a GPG-signed APT repository.
-No repository is hosted yet, so Nexora packages do not update on installed systems. Debian updates do.
+No repository is hosted yet, so Thryvex packages do not update on installed systems. Debian updates do.
