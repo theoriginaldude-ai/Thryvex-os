@@ -88,6 +88,6 @@ ovmf = next((f for f in ("/usr/share/ovmf/OVMF.fd", "/usr/share/qemu/OVMF.fd") i
 if ovmf:
     firmware_boot("uefi", ["-bios", ovmf])
 report = open(f"{OUT}/bench-serial.log", errors="replace").read() if os.path.exists(f"{OUT}/bench-serial.log") else ""
-print(report[-9000:])
+print(report[-12000:])
 if not ok or "FAIL " in report:
     sys.exit("boot test failed")

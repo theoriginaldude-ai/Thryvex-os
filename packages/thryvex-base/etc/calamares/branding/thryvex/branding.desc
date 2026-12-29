@@ -1,0 +1,32 @@
+---
+componentName: thryvex
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 1000px,660px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+    productName:         Thryvex OS
+    shortProductName:    Thryvex
+    version:             "0.1"
+    shortVersion:        "0.1"
+    versionedName:       Thryvex OS 0.1
+    shortVersionedName:  Thryvex 0.1
+    bootloaderEntryName: Thryvex OS
+    productUrl:          https://www.debian.org/
+    supportUrl:          https://www.debian.org/support
+    knownIssuesUrl:      https://www.debian.org/releases/trixie/
+    releaseNotesUrl:     https://www.debian.org/releases/trixie/
+images:
+    productLogo:    "logo.svg"
+    productIcon:    "logo.svg"
+    productWelcome: "welcome.svg"
+style:
+    SidebarBackground:        "#0a0c18"
+    SidebarText:              "#8d93b8"
+    SidebarTextCurrent:       "#ffffff"
+    SidebarBackgroundCurrent: "#2b3560"
+slideshow: "show.qml"
+slideshowAPI: 2

@@ -1,0 +1,6 @@
+// Live session only: the live user may start the installer without a password.
+polkit.addRule(function(action, subject) {
+    if (action.id == "com.github.calamares.calamares.pkexec.run" && subject.user == "thryvex") {
+        return polkit.Result.YES;
+    }
+});

@@ -16,18 +16,13 @@ OS
 grep -E '^(IMAGE_ID|BUILD_ID)=' /etc/os-release >> /usr/lib/os-release || true
 ln -sfn ../usr/lib/os-release /etc/os-release
 printf 'Thryvex OS 0.1 \\n \\l\n' > /etc/issue
-systemctl enable thryvex-firewall.service thryvex-bench.service greetd.service NetworkManager.service
+systemctl enable thryvex-firewall.service thryvex-bench.service thryvex-live-installer.service greetd.service NetworkManager.service
 systemctl set-default graphical.target
 # Bluetooth starts on demand (D-Bus activation), not at boot.
 systemctl disable bluetooth.service 2>/dev/null || true
 printf 'APT::Periodic::Update-Package-Lists "1";\nAPT::Periodic::Unattended-Upgrade "1";\n' > /etc/apt/apt.conf.d/20auto-upgrades
 # Installer branding
-if [ -f /etc/calamares/settings.conf ]; then
-  cp -rn /etc/calamares/branding/debian/. /etc/calamares/branding/thryvex/
-  sed -i 's/^componentName:.*/componentName: thryvex/' /etc/calamares/branding/thryvex/branding.desc
-  sed -i 's/Debian GNU\/Linux/Thryvex OS/g; s/^\( *\(productName\|shortProductName\|bootloaderEntryName\):\).*/\1 Thryvex OS/' /etc/calamares/branding/thryvex/branding.desc
-  sed -i 's/^branding:.*/branding: thryvex/' /etc/calamares/settings.conf
-fi
+sed -i 's/^branding:.*/branding: thryvex/' /etc/calamares/settings.conf
 # Installer launcher name, and an offline bootloader step (Debian's expects a package pool on the medium).
 sed -i 's/^Name=Install Debian$/Name=Install Thryvex OS/; /^Name\[/d' /usr/share/applications/calamares-install-debian.desktop
 install -m 755 /usr/lib/thryvex/calamares-bootloader-config /usr/share/calamares/helpers/calamares-bootloader-config

@@ -36,6 +36,7 @@ jobs:
           tag="v0.1.0-build${GITHUB_RUN_NUMBER}"
           assets=(out/thryvex.img out/thryvex.img.sha256)
           for f in out/test/*.png out/test/bench-serial.log; do [ -e "$f" ] && assets+=("$f"); done
-          gh release create "$tag" "${assets[@]}" --prerelease \
+          if [ "$BOOT" = success ]; then kind=--latest; else kind=--prerelease; fi
+          gh release create "$tag" "${assets[@]}" "$kind" \
             --title "Thryvex OS $tag (boot test: $BOOT)" \
-            --notes "Raw hybrid live image. RAM report: bench-serial.log. Boot test result: $BOOT."
+            --notes "Raw hybrid live image. RAM report: bench-serial.log. Boot test result: $BOOT. Installation to disk is not yet tested; see docs/TESTING.md."

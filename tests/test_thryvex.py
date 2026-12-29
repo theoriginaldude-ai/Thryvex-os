@@ -68,6 +68,26 @@ class NexShare(unittest.TestCase):
         self.assertIsNone(self.s.choose("", [str(ROOT)]))
 
 
+class Installer(unittest.TestCase):
+    def test_live_installer_rule_is_narrow_and_live_only(self):
+        base = ROOT / "packages/thryvex-base/usr"
+        rule = (base / "share/thryvex/live-installer.rules").read_text()
+        self.assertIn('action.id == "com.github.calamares.calamares.pkexec.run"', rule)
+        self.assertIn('subject.user == "thryvex"', rule)
+        unit = (base / "lib/systemd/system/thryvex-live-installer.service").read_text()
+        self.assertIn("ConditionKernelCommandLine=boot=live", unit)
+
+    BRAND = ROOT / "packages/thryvex-base/etc/calamares/branding/thryvex"
+
+    def test_branding_files_exist_and_parse(self):
+        desc = (self.BRAND / "branding.desc").read_text()
+        for name in ("logo.svg", "welcome.svg", "show.qml"):
+            self.assertIn(name, desc)
+            self.assertTrue((self.BRAND / name).is_file())
+        for svg in self.BRAND.glob("*.svg"):
+            xml.dom.minidom.parse(str(svg))
+
+
 class Config(unittest.TestCase):
     def greetd(self, cmdline):
         with tempfile.TemporaryDirectory() as d:

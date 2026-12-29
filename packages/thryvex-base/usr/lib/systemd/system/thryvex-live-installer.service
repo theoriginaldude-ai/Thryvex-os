@@ -1,0 +1,11 @@
+[Unit]
+Description=Allow the live user to start the installer
+ConditionKernelCommandLine=boot=live
+Before=greetd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/install -D -m 644 /usr/share/thryvex/live-installer.rules /etc/polkit-1/rules.d/49-thryvex-live.rules
+
+[Install]
+WantedBy=multi-user.target
