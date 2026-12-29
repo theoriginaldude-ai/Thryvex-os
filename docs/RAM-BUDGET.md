@@ -1,6 +1,12 @@
-# Idle RAM budget
+# Idle RAM
 
-Estimates, **not measurements**. Real numbers come from `bench-serial.log` after a CI build.
+## Measured
+| Build | Used (MiB) | Note |
+|---|---|---|
+| 1 | 401 | |
+| 3 | 365 | before the desktop icons were added |
+
+## Original estimate by part (not measurements)
 
 | Part | Estimate (MiB) |
 |---|---|
