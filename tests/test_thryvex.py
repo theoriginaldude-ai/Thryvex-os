@@ -1,6 +1,7 @@
 import importlib.machinery
 import importlib.util
 import pathlib
+from xml.etree import ElementTree
 import subprocess
 import sys
 import tempfile
@@ -66,6 +67,13 @@ class NexShare(unittest.TestCase):
 
     def test_folder_without_lan(self):
         self.assertIsNone(self.s.choose("", [str(ROOT)]))
+
+
+class Icons(unittest.TestCase):
+    def test_recycle_bin_art_exists_and_parses(self):
+        for name in ("bin-empty.svg", "bin-full.svg", "files.svg"):
+            path = ROOT / "packages/thryvex-apps/usr/share/thryvex/icons" / name
+            self.assertTrue(ElementTree.parse(path).getroot().tag.endswith("svg"))
 
 
 class Installer(unittest.TestCase):

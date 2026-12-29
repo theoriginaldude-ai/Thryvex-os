@@ -2,6 +2,7 @@
 
 The icons are drawn by this program and are not files, so they cannot be moved or deleted.
 """
+import pathlib
 import subprocess
 
 import gi
@@ -9,7 +10,7 @@ import gi
 gi.require_version("Gdk", "3.0")
 gi.require_version("Gtk", "3.0")
 gi.require_version("GtkLayerShell", "0.1")
-from gi.repository import Gdk, Gio, GLib, Gtk, GtkLayerShell  # noqa: E402
+from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, GtkLayerShell  # noqa: E402
 
 CSS = b"""
 window { background: transparent; }
@@ -18,14 +19,20 @@ window { background: transparent; }
 .icon label { color: #ffffff; text-shadow: 0 1px 3px #000000; }
 """
 ITEMS = (
-    ("files", "File Explorer", "system-file-manager", ["thunar"]),
-    ("trash", "Recycle Bin", "user-trash", ["thunar", "trash:///"]),
+    ("files", "File Explorer", "files.svg", ["thunar"]),
+    ("trash", "Recycle Bin", "bin-empty.svg", ["thunar", "trash:///"]),
 )
 TRASH = Gio.File.new_for_uri("trash:///")
 
 
 def bin_icon(count):
-    return "user-trash-full" if count else "user-trash"
+    return "bin-full.svg" if count else "bin-empty.svg"
+
+
+def art(name):
+    # usr/lib/python3/dist-packages/thryvex/desktop.py -> usr/share/thryvex/icons
+    icons = pathlib.Path(__file__).resolve().parents[4] / "share/thryvex/icons"
+    return GdkPixbuf.Pixbuf.new_from_file_at_size(str(icons / name), 64, 64)
 
 
 def trash_count():
@@ -101,7 +108,7 @@ def main():
         box = Gtk.EventBox(visible_window=True)
         box.get_style_context().add_class("icon")
         inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        images[key] = Gtk.Image(icon_name=icon, pixel_size=56)
+        images[key] = Gtk.Image.new_from_pixbuf(art(icon))
         inner.add(images[key])
         inner.add(Gtk.Label(label=title))
         box.add(inner)
@@ -116,8 +123,7 @@ def main():
     window.add(column)
 
     def refresh(*_args):
-        images["trash"].set_from_icon_name(bin_icon(trash_count()), Gtk.IconSize.DIALOG)
-        images["trash"].set_pixel_size(56)
+        images["trash"].set_from_pixbuf(art(bin_icon(trash_count())))
         return True
 
     refresh()
