@@ -3,11 +3,18 @@
 set -eu
 out=${1:-/run/thryvex/greetd.toml}
 cmdline=${2:-/proc/cmdline}
+autologin_file=${3:-/etc/thryvex/autologin}
+autologin=
+if grep -qw 'boot=live' "$cmdline"; then
+  autologin=thryvex
+elif [ -r "$autologin_file" ]; then
+  autologin=$(head -n 1 "$autologin_file" | grep -E '^[a-z_][a-z0-9_-]*$' || true)
+fi
 mkdir -p "$(dirname "$out")"
 {
   printf '[terminal]\nvt = 7\n\n[default_session]\n'
   printf 'command = "/usr/bin/tuigreet --time --remember --cmd /usr/lib/thryvex/session"\nuser = "_greetd"\n'
-  if grep -qw 'boot=live' "$cmdline"; then
-    printf '\n[initial_session]\ncommand = "/usr/lib/thryvex/session"\nuser = "thryvex"\n'
+  if [ -n "$autologin" ]; then
+    printf '\n[initial_session]\ncommand = "/usr/lib/thryvex/session"\nuser = "%s"\n' "$autologin"
   fi
 } > "$out"

@@ -6,3 +6,4 @@ window#waybar { background: rgba(18,22,38,0.72); border: 1px solid rgba(140,160,
 #custom-power { margin-right: 8px; }
 #taskbar button { padding: 0 8px; margin: 5px 1px; border-radius: 10px; }
 #taskbar button.active { background: rgba(125,226,255,0.18); }
+#custom-claude { padding: 0 12px; margin: 6px 3px; border-radius: 10px; background: rgba(255,255,255,0.07); }

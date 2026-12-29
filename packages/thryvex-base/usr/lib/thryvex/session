@@ -4,4 +4,10 @@ export MOZ_ENABLE_WAYLAND=1
 # Virtual machines often have no usable 3D: allow software rendering.
 # There, the pixman renderer uses much less memory than emulated OpenGL.
 if systemd-detect-virt -q; then export WLR_RENDERER=pixman WLR_NO_HARDWARE_CURSORS=1; fi
+# labwc does not read the system keyboard setting chosen in the installer: pass it on.
+if [ -r /etc/default/keyboard ]; then
+  . /etc/default/keyboard
+  export XKB_DEFAULT_LAYOUT="${XKBLAYOUT:-us}" XKB_DEFAULT_VARIANT="${XKBVARIANT:-}"
+  export XKB_DEFAULT_MODEL="${XKBMODEL:-}" XKB_DEFAULT_OPTIONS="${XKBOPTIONS:-}"
+fi
 exec labwc -C /etc/thryvex/labwc

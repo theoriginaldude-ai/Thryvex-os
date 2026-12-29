@@ -15,3 +15,8 @@ grub-pc-bin
 grub-efi-amd64-bin
 grub-efi-amd64-signed
 shim-signed
+# Password checks, language and keyboard setup (Recommends are off, so list them).
+cracklib-runtime
+locales
+keyboard-configuration
+console-setup

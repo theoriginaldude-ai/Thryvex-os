@@ -1,13 +1,56 @@
 #!/usr/bin/python3 -I
 """Root helper: only installs or removes packages listed in the Thryvex catalog."""
 import os
+import subprocess
 import sys
+import tempfile
+import urllib.request
 
 sys.path.append("/usr/lib/python3/dist-packages")
 from thryvex.catalog import allowed  # noqa: E402
 
 
+CLAUDE_KEY_URL = "https://downloads.claude.ai/claude-desktop/key.asc"
+# Fingerprint published in Anthropic's "Install Claude Desktop" help article.
+CLAUDE_FINGERPRINT = "31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE"
+CLAUDE_KEY = "/usr/share/keyrings/claude-desktop-archive-keyring.asc"
+CLAUDE_LIST = "/etc/apt/sources.list.d/claude-desktop.list"
+CLAUDE_SOURCE = f"deb [signed-by={CLAUDE_KEY}] https://downloads.claude.ai/claude-desktop/apt/stable stable main\n"
+ENV = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "DEBIAN_FRONTEND": "noninteractive"}
+
+
+def key_matches(listing):
+    """True only if `gpg --show-keys --with-colons` lists exactly one primary key, and it is Anthropic's."""
+    primaries, expect = [], False
+    for line in listing.splitlines():
+        fields = line.split(":")
+        if fields[0] == "pub":
+            expect = True
+        elif fields[0] == "fpr" and expect:
+            primaries.append(fields[9])
+            expect = False
+    return primaries == [CLAUDE_FINGERPRINT]
+
+
+def add_claude_repository():
+    with urllib.request.urlopen(CLAUDE_KEY_URL, timeout=60) as response:
+        key = response.read(100_000)
+    with tempfile.NamedTemporaryFile() as tmp:
+        tmp.write(key)
+        tmp.flush()
+        listing = subprocess.run(["/usr/bin/gpg", "--batch", "--show-keys", "--with-colons", tmp.name],
+                                 capture_output=True, text=True, env=ENV, check=True).stdout
+    if not key_matches(listing):
+        sys.exit("The downloaded signing key is not Anthropic's. Nothing was changed.")
+    with open(CLAUDE_KEY, "wb") as out:
+        out.write(key)
+    with open(CLAUDE_LIST, "w") as out:
+        out.write(CLAUDE_SOURCE)
+
+
 def command(argv):
+    if argv == ["install", "claude"]:
+        return ["/usr/bin/apt-get", "-y", "install", "claude-desktop"]
     if len(argv) != 2 or argv[0] not in ("install", "remove") or argv[1] not in allowed():
         return None
     return ["/usr/bin/apt-get", "-y", argv[0], argv[1]]
@@ -17,7 +60,9 @@ if __name__ == "__main__":
     cmd = command(sys.argv[1:])
     if cmd is None or os.geteuid() != 0:
         sys.exit("refused")
-    env = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "DEBIAN_FRONTEND": "noninteractive"}
+    env = ENV
+    if sys.argv[1:] == ["install", "claude"]:
+        add_claude_repository()
     if cmd[2] == "install" and os.system("/usr/bin/apt-get update") != 0:
         sys.exit("apt-get update failed")
     os.execve(cmd[0], cmd, env)

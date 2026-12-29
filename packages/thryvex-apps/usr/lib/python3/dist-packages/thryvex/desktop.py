@@ -131,6 +131,7 @@ def main():
         monitor = TRASH.monitor_directory(Gio.FileMonitorFlags.NONE, None)
         monitor.connect("changed", refresh)
     except GLib.Error:
-        GLib.timeout_add_seconds(5, refresh)  # no change events on this system: poll instead
+        pass  # no change events on this system; the timer below still updates the icon
+    GLib.timeout_add_seconds(3, refresh)
     window.show_all()
     Gtk.main()

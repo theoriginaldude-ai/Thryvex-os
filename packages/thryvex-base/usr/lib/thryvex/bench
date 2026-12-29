@@ -25,7 +25,7 @@ session_env=$(tr '\0' '\n' < "/proc/$(pgrep -xo waybar)/environ" |
   grep -E '^(WAYLAND_DISPLAY|DISPLAY|XDG_RUNTIME_DIR|DBUS_SESSION_BUS_ADDRESS|XDG_CURRENT_DESKTOP|XDG_SESSION_TYPE|HOME|PATH)=')
 used() { awk '/^MemTotal/{t=$2}/^MemAvailable/{a=$2}END{printf "%d", (t-a)/1024}' /proc/meminfo; }
 pgrep -f bin/thryvex-desktop-icons >/dev/null && echo "OK desktop icons running" || echo "FAIL desktop icons not running"
-if runuser -u thryvex -- env $session_env sh -c 'echo test > "$HOME/bin-test.txt" && gio trash "$HOME/bin-test.txt" && gio list trash:/// | grep -q bin-test'; then
+if runuser -u thryvex -- env $session_env sh -c 'echo test > "$HOME/bin-test.txt" && gio trash "$HOME/bin-test.txt" && for i in 1 2 3 4 5 6; do gio list trash:/// | grep -q bin-test && exit 0; sleep 2; done; exit 1'; then
   echo "OK recycle bin holds a deleted file"
 else
   echo "FAIL recycle bin"
@@ -35,6 +35,7 @@ echo "THRYVEX-SHOT bin-full"
 sleep 8
 for entry in "terminal|kitty|-x kitty" "cyberdeck|thryvex-cyberdeck|-f bin/thryvex-cyberdeck" \
              "files|thunar|-x thunar" "nexshare|localsend_app|-x localsend_app" \
+             "claude|thryvex-claude|-f bin/thryvex-claude" \
              "installer|calamares-install-debian|-x calamares"; do
   name=${entry%%|*}; rest=${entry#*|}; cmd=${rest%%|*}; match=${rest#*|}
   runuser -u thryvex -- env $session_env "$cmd" >"/tmp/$name.log" 2>&1 &

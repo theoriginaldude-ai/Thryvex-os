@@ -76,7 +76,49 @@ class Icons(unittest.TestCase):
             self.assertTrue(ElementTree.parse(path).getroot().tag.endswith("svg"))
 
 
+class Claude(unittest.TestCase):
+    def setUp(self):
+        self.h = load(ROOT / "packages/thryvex-apps/usr/lib/thryvex/apt-helper")
+
+    def listing(self, *fingerprints):
+        return "".join(f"pub:-:4096:1:X:1:::::::\nfpr:::::::::{f}:\n" for f in fingerprints)
+
+    def test_only_anthropics_single_key_is_accepted(self):
+        good = self.h.CLAUDE_FINGERPRINT
+        self.assertTrue(self.h.key_matches(self.listing(good)))
+        self.assertFalse(self.h.key_matches(self.listing("0" * 40)))
+        self.assertFalse(self.h.key_matches(self.listing(good, "0" * 40)))
+        self.assertFalse(self.h.key_matches(""))
+
+    def test_helper_installs_only_the_desktop_app(self):
+        self.assertEqual(self.h.command(["install", "claude"])[-1], "claude-desktop")
+        self.assertIsNone(self.h.command(["remove", "claude"]))
+
+
 class Installer(unittest.TestCase):
+    def test_autologin_only_when_chosen(self):
+        import subprocess
+        import tempfile
+        script = ROOT / "packages/thryvex-base/usr/lib/thryvex/greetd-config"
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            (tmp / "cmdline").write_text("root=/dev/vda1 quiet\n")
+            for content, expected in ((None, None), ("test\n", 'user = "test"'), ('a"b\n', None)):
+                choice = tmp / "autologin"
+                if content is not None:
+                    choice.write_text(content)
+                subprocess.run(["sh", str(script), str(tmp / "out"), str(tmp / "cmdline"), str(choice)], check=True)
+                out = (tmp / "out").read_text()
+                if expected:
+                    self.assertIn(expected, out)
+                else:
+                    self.assertNotIn("initial_session", out)
+
+    def test_packages_the_installer_needs_are_listed(self):
+        listed = (ROOT / "config/package-lists/installer.list.chroot").read_text().split()
+        for name in ("cracklib-runtime", "locales", "keyboard-configuration", "console-setup"):
+            self.assertIn(name, listed)
+
     def test_live_installer_rule_is_narrow_and_live_only(self):
         base = ROOT / "packages/thryvex-base/usr"
         rule = (base / "share/thryvex/live-installer.rules").read_text()

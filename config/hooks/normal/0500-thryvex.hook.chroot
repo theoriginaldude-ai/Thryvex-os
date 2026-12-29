@@ -23,6 +23,7 @@ systemctl disable bluetooth.service 2>/dev/null || true
 printf 'APT::Periodic::Update-Package-Lists "1";\nAPT::Periodic::Unattended-Upgrade "1";\n' > /etc/apt/apt.conf.d/20auto-upgrades
 # Installer branding
 sed -i 's/^branding:.*/branding: thryvex/' /etc/calamares/settings.conf
+sed -i 's/^\([[:space:]]*\)- displaymanager[[:space:]]*$/\1- thryvexautologin/' /etc/calamares/settings.conf
 # Installer launcher name, and an offline bootloader step (Debian's expects a package pool on the medium).
 sed -i 's/^Name=Install Debian$/Name=Install Thryvex OS/; /^Name\[/d' /usr/share/applications/calamares-install-debian.desktop
 install -m 755 /usr/lib/thryvex/calamares-bootloader-config /usr/share/calamares/helpers/calamares-bootloader-config

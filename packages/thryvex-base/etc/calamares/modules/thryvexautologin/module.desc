@@ -1,0 +1,5 @@
+---
+type: "job"
+name: "thryvexautologin"
+interface: "python"
+script: "main.py"
