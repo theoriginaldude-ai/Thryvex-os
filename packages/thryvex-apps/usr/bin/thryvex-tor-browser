@@ -1,0 +1,19 @@
+#!/bin/sh
+# Tor Browser updates itself, so each user gets their own copy, unpacked on first use.
+set -e
+archive=${THRYVEX_TOR_ARCHIVE:-/usr/share/thryvex/tor/tor-browser.tar.xz}
+data=${XDG_DATA_HOME:-$HOME/.local/share}
+dir=$data/tor-browser
+mkdir -p "$data"
+(
+  flock 9
+  if [ ! -x "$dir/Browser/start-tor-browser" ]; then
+    notify-send "Tor Browser" "Setting up for first use. This takes a moment." 2>/dev/null || true
+    tmp=$(mktemp -d "$data/tor-unpack.XXXXXX")
+    tar -xJf "$archive" -C "$tmp"
+    [ ! -e "$dir" ] || mv "$dir" "$dir.broken.$$"
+    mv "$tmp/tor-browser" "$dir"
+    rmdir "$tmp"
+  fi
+) 9>"$data/tor-browser.lock"
+exec "$dir/Browser/start-tor-browser" "$@"

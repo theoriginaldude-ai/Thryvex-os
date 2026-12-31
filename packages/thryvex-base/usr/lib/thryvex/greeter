@@ -1,0 +1,11 @@
+#!/bin/sh
+# Graphical login screen. Falls back to the text one if it cannot start, so nobody is locked out.
+if [ -r /etc/default/keyboard ]; then
+  . /etc/default/keyboard
+  export XKB_DEFAULT_LAYOUT="${XKBLAYOUT:-us}" XKB_DEFAULT_VARIANT="${XKBVARIANT:-}"
+fi
+if systemd-detect-virt -q; then export WLR_RENDERER=pixman WLR_NO_HARDWARE_CURSORS=1; fi
+marker=$(mktemp)
+labwc -C /etc/thryvex/greeter -s "sh -c 'thryvex-greeter $marker; labwc --exit'" >/dev/null 2>&1
+[ -s "$marker" ] && exit 0
+exec /usr/bin/tuigreet --time --remember --cmd /usr/lib/thryvex/session

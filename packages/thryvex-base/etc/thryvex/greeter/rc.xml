@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <keyboard><keybind key="W-F12"><action name="None"/></keybind></keyboard>
+  <mouse><context name="Root"><mousebind button="Right" action="Press"><action name="None"/></mousebind></context></mouse>
+</labwc_config>

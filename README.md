@@ -9,23 +9,24 @@ It is an early preview (v0.1): try it in a virtual machine, not on a computer wh
 
 ## Features
 - **Light desktop:** labwc (Wayland), a floating panel, app launcher, notifications, lock screen and four workspaces. 365 MiB used at idle in the build 3 test (QEMU, 2 vCPU, about 2 GiB RAM).
-- **File Explorer and Recycle Bin** pinned to the desktop. The icons cannot be removed. *(New in build 4.)*
-- **Graphical installer** (Calamares) with a dark Thryvex theme. *(Installation to disk is not yet tested.)*
+- **File Explorer, Recycle Bin and Claude** pinned to the desktop. The icons cannot be removed.
+- **Browser tab:** a small tab at the top right grows on hover and offers Firefox or Tor Browser, both included.
+- **Graphical sign-in screen**, falling back to a text one if it cannot start.
+- **Claude**, installed on request from Anthropic's official repository. Your own account is needed; working on the computer needs a paid plan.
+- **Graphical installer** (Calamares) with a dark Thryvex theme. *(One test installation succeeded; see [TESTING](docs/TESTING.md).)*
 - **NexShare:** file sharing through [LocalSend](https://github.com/localsend/localsend), unmodified, with a Bluetooth option.
 - **CyberDeck:** install security tools one by one from Debian. Use them only on systems you own or are authorised to test.
 - **Secure defaults:** incoming connections blocked by firewall, automatic security updates.
 - **Plain Debian underneath:** APT and `.deb` packages work as usual.
 
 ## Screenshots
-Taken by the automated boot test of build 3, except where noted.
+Taken in a virtual machine. Login, installer and browser tab: build 6 with the fixes that follow it.
 
-| File manager | CyberDeck |
+| Sign-in | Installer |
 |---|---|
-| ![Files](docs/screenshots/files.png) | ![CyberDeck](docs/screenshots/cyberdeck.png) |
-| **NexShare (LocalSend)** | **Terminal** |
-| ![NexShare](docs/screenshots/nexshare.png) | ![Terminal](docs/screenshots/terminal.png) |
-| **Boot menu** | **Installer theme** (preview rendered on Ubuntu, not on Thryvex) |
-| ![Boot menu](docs/screenshots/boot-menu.png) | ![Installer](docs/screenshots/installer-preview.png) |
+| ![Sign-in](docs/screenshots/login.png) | ![Installer](docs/screenshots/installer.png) |
+| **Browser tab (hovered)** | **File manager** |
+| ![Browser tab](docs/screenshots/browser-tab.png) | ![Files](docs/screenshots/files.png) |
 
 ## Get it
 Download `thryvex.img` from [Releases](../../releases). A release marked **Pre-release** did not pass the boot test.

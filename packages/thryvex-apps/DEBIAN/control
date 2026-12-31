@@ -2,7 +2,7 @@ Package: thryvex-apps
 Version: 0.1.0
 Architecture: all
 Maintainer: Thryvex OS <maintainers@thryvex.invalid>
-Depends: python3, python3-gi, gir1.2-gtk-3.0, pkexec, iproute2, libnotify-bin, gir1.2-gtklayershell-0.1, librsvg2-common, gpg, ca-certificates, kitty, pkexec, libglib2.0-bin, thunar, gvfs
+Depends: python3, python3-gi, gir1.2-gtk-3.0, pkexec, iproute2, libnotify-bin, gir1.2-gtklayershell-0.1, librsvg2-common, firefox-esr, xz-utils, gpg, ca-certificates, kitty, pkexec, libglib2.0-bin, thunar, gvfs
 Section: utils
 Priority: optional
 Description: Thryvex dashboard, CyberDeck, software center and settings

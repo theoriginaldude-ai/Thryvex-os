@@ -4,6 +4,7 @@ waybar -c /etc/thryvex/waybar/config.jsonc -s /etc/thryvex/waybar/style.css >/de
 # The trash folder must exist before anything watches it, or the first deleted file goes unnoticed.
 mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/Trash/files" "${XDG_DATA_HOME:-$HOME/.local/share}/Trash/info"
 thryvex-desktop-icons >/dev/null 2>&1 &
+thryvex-browser-dock >/dev/null 2>&1 &
 mako -c /etc/thryvex/mako/config >/dev/null 2>&1 &
 lxpolkit >/dev/null 2>&1 &
 grep -qw boot=live /proc/cmdline || swayidle -w timeout 600 'swaylock -f -C /etc/thryvex/swaylock.conf' before-sleep 'swaylock -f -C /etc/thryvex/swaylock.conf' >/dev/null 2>&1 &

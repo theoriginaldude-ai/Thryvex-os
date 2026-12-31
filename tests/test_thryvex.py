@@ -71,7 +71,7 @@ class NexShare(unittest.TestCase):
 
 class Icons(unittest.TestCase):
     def test_recycle_bin_art_exists_and_parses(self):
-        for name in ("bin-empty.svg", "bin-full.svg", "files.svg"):
+        for name in ("bin-empty.svg", "bin-full.svg", "files.svg", "assistant.svg", "web.svg"):
             path = ROOT / "packages/thryvex-apps/usr/share/thryvex/icons" / name
             self.assertTrue(ElementTree.parse(path).getroot().tag.endswith("svg"))
 
@@ -93,6 +93,78 @@ class Claude(unittest.TestCase):
     def test_helper_installs_only_the_desktop_app(self):
         self.assertEqual(self.h.command(["install", "claude"])[-1], "claude-desktop")
         self.assertIsNone(self.h.command(["remove", "claude"]))
+
+
+class Login(unittest.TestCase):
+    def exchange(self, password):
+        import json
+        import socket
+        import struct
+        import tempfile
+        import threading
+        from thryvex import greetd
+
+        seen = []
+
+        def serve(server):
+            conn = server.accept()[0]
+            stream = conn.makefile("rb")
+            while header := stream.read(4):
+                message = json.loads(stream.read(struct.unpack("=I", header)[0]))
+                seen.append(message["type"])
+                if message["type"] == "create_session":
+                    reply = {"type": "auth_message", "auth_message_type": "secret", "auth_message": "Password:"}
+                elif message["type"] == "post_auth_message_response" and message["response"] != "right":
+                    reply = {"type": "error", "error_type": "auth_error", "description": "no"}
+                else:
+                    reply = {"type": "success"}
+                body = json.dumps(reply).encode()
+                conn.sendall(struct.pack("=I", len(body)) + body)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            server = socket.socket(socket.AF_UNIX)
+            server.bind(tmp + "/sock")
+            server.listen()
+            threading.Thread(target=serve, args=(server,), daemon=True).start()
+            client = greetd.Client(tmp + "/sock")
+            try:
+                client.login("test", password, ["true"])
+                error = None
+            except greetd.LoginError as caught:
+                error = str(caught)
+            client.sock.close()
+            server.close()
+        return seen, error
+
+    def test_right_password_starts_the_session(self):
+        seen, error = self.exchange("right")
+        self.assertIsNone(error)
+        self.assertEqual(seen, ["create_session", "post_auth_message_response", "start_session"])
+
+    def test_wrong_password_cancels(self):
+        seen, error = self.exchange("wrong")
+        self.assertIn("Wrong password", error)
+        self.assertEqual(seen[-1], "cancel_session")
+
+
+class Browsers(unittest.TestCase):
+    def test_tor_browser_is_unpacked_once_into_the_users_home(self):
+        import os
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            start = tmp / "src/tor-browser/Browser/start-tor-browser"
+            start.parent.mkdir(parents=True)
+            start.write_text('#!/bin/sh\necho started "$@"\n')
+            start.chmod(0o755)
+            subprocess.run(["tar", "-cJf", str(tmp / "tb.tar.xz"), "-C", str(tmp / "src"), "tor-browser"], check=True)
+            env = dict(os.environ, XDG_DATA_HOME=str(tmp / "data"), THRYVEX_TOR_ARCHIVE=str(tmp / "tb.tar.xz"))
+            launcher = str(ROOT / "packages/thryvex-apps/usr/bin/thryvex-tor-browser")
+            for _ in range(2):
+                out = subprocess.run(["sh", launcher, "x"], env=env, capture_output=True, text=True, check=True).stdout
+                self.assertEqual(out, "started x\n")
+            self.assertEqual(sorted(p.name for p in (tmp / "data").iterdir()), ["tor-browser", "tor-browser.lock"])
 
 
 class Installer(unittest.TestCase):

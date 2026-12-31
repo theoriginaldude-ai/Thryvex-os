@@ -13,7 +13,7 @@ fi
 mkdir -p "$(dirname "$out")"
 {
   printf '[terminal]\nvt = 7\n\n[default_session]\n'
-  printf 'command = "/usr/bin/tuigreet --time --remember --cmd /usr/lib/thryvex/session"\nuser = "_greetd"\n'
+  printf 'command = "/usr/lib/thryvex/greeter"\nuser = "_greetd"\n'
   if [ -n "$autologin" ]; then
     printf '\n[initial_session]\ncommand = "/usr/lib/thryvex/session"\nuser = "%s"\n' "$autologin"
   fi

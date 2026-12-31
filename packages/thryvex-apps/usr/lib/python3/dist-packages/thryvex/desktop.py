@@ -21,6 +21,7 @@ window { background: transparent; }
 ITEMS = (
     ("files", "File Explorer", "files.svg", ["thunar"]),
     ("trash", "Recycle Bin", "bin-empty.svg", ["thunar", "trash:///"]),
+    ("claude", "Claude", "assistant.svg", ["thryvex-claude"]),
 )
 TRASH = Gio.File.new_for_uri("trash:///")
 

@@ -1,28 +1,26 @@
 # What has been tested
 
-"Passed" means it was observed working. Anything not listed as passed should be treated as untested.
+"Passed" means it was observed working. Anything not listed should be treated as untested.
 
-## Automated boot test, build 3
-QEMU/KVM, 2 vCPU, 2048 MiB, virtio graphics. The kernel is started directly, so this does not test the bootloader.
-
-| Check | Result |
-|---|---|
-| Boots to the desktop; panel running | Passed |
-| System identifies as Thryvex OS | Passed |
-| Firewall rules loaded | Passed |
-| Terminal, file manager, CyberDeck, LocalSend open | Passed |
-| Installer opens | **Failed** (permission error; fixed after build 3, awaiting retest) |
-| Idle memory | 365 MiB |
-
-## Other checks
+## Installation to disk (29 December 2026, build 3, emulated BIOS PC, no encryption)
 
 | Check | Result |
 |---|---|
-| Boot menu appears, BIOS and UEFI (USB disk in QEMU) | Passed; the menu entry itself was not started |
-| Unit tests | Passed |
-| Installer theme pages | Previewed on Ubuntu only |
-| Desktop icons draw | Seen on Ubuntu only; awaiting boot test |
+| Installer pages, erase-disk install, all 39 steps | Passed, after adding the missing password dictionary by hand |
+| Installed system boots from disk; sign-in; desktop | Passed (text sign-in screen) |
+
+## Faults found and fixed
+| Fault | Builds affected |
+|---|---|
+| Install button did nothing | 1 to 3 |
+| Installer rejected every password | 1 to 5 |
+| Live session locked itself after 10 minutes | 1 to 5 |
+| Installer could not start (module in the wrong folder) | 6 |
+
+## Fixes checked by copying them into a running build 6 VM
+Installer starts; sign-in screen accepts the right password and refuses a wrong one; desktop icons; browser tab.
 
 ## Not tested yet
-Installation to disk, disk encryption, Secure Boot, real hardware, VirtualBox, VMware, Wi-Fi, Bluetooth,
-sending a file between two devices, installing CyberDeck tools, automatic updates.
+Installing with a fixed build, disk encryption, automatic login, UEFI installation, Secure Boot, real hardware,
+VirtualBox, VMware, Wi-Fi, Bluetooth, file transfer between devices, installing CyberDeck tools,
+installing Claude, browsing with Tor, automatic updates.

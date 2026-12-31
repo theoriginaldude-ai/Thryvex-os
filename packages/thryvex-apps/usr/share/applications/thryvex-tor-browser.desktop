@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Tor Browser
+Exec=thryvex-tor-browser
+Icon=/usr/share/thryvex/tor/icon.png
+Categories=Network;WebBrowser;
+Terminal=false

@@ -1,6 +1,6 @@
 # Installation guide
 
-**Warning:** installation to disk has not been tested yet. Use a virtual machine, or a spare computer with nothing on it you need.
+**Warning:** installation has had only one test, in an emulated BIOS PC without encryption. Do not use build 6 or earlier: their installers have faults. Use a virtual machine, or a spare computer with nothing on it you need.
 
 ## What you need
 - A 64-bit Intel or AMD computer or VM.
@@ -32,7 +32,7 @@ At the menu, choose **Live system (amd64)** and press Enter. The desktop opens w
 If you are asked for one, the live user is `thryvex` and the password is `live`.
 
 ## 4. Install
-1. Click **Install Thryvex** on the panel.
+1. Click **Install Thryvex** on the panel. Once installed, sign in on the graphical screen with the account you create here.
 2. Choose language, location and time zone, then keyboard.
 3. Choose the disk. *Erase disk* deletes everything on it. Tick encryption if you want it.
 4. Enter your name, user name, computer name and password.

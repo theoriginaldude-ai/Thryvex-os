@@ -8,8 +8,8 @@ Test results are in [TESTING.md](TESTING.md).
 **Not in Debian, so not in the catalog:** Kismet and OWASP ZAP (they need their upstream repositories).
 
 ## Roadmap
-1. Boot test passes, including the installer and desktop icons.
-2. Full installation test in a VM (BIOS, UEFI, encrypted).
+1. Boot test passes with the installer's modules checked.
+2. Installation tests with UEFI and encryption; automate them.
 3. Visual polish; decide on Wayfire.
 4. Finish NexShare transports.
 5. Hosted signed repository.
