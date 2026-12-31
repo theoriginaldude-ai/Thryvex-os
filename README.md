@@ -8,7 +8,7 @@ It is an early preview (v0.1): try it in a virtual machine, not on a computer wh
 ![Desktop](docs/screenshots/desktop.png)
 
 ## Features
-- **Light desktop:** labwc (Wayland), a floating panel, app launcher, notifications, lock screen and four workspaces. 365 MiB used at idle in the build 3 test (QEMU, 2 vCPU, about 2 GiB RAM).
+- **Light desktop:** labwc (Wayland), a floating panel, app launcher, notifications, lock screen and four workspaces. 401 MiB used at idle in the build 8 test (QEMU, 2 vCPU, about 2 GiB RAM).
 - **File Explorer, Recycle Bin and Claude** pinned to the desktop. The icons cannot be removed.
 - **Browser tab:** a small tab at the top right grows on hover and offers Firefox or Tor Browser, both included.
 - **Graphical sign-in screen**, falling back to a text one if it cannot start.
@@ -20,13 +20,41 @@ It is an early preview (v0.1): try it in a virtual machine, not on a computer wh
 - **Plain Debian underneath:** APT and `.deb` packages work as usual.
 
 ## Screenshots
-Taken in a virtual machine. Login, installer and browser tab: build 6 with the fixes that follow it.
+From the build 8 boot test in a virtual machine, unless noted.
 
-| Sign-in | Installer |
+| **Desktop** | **Sign-in screen *** |
 |---|---|
-| ![Sign-in](docs/screenshots/login.png) | ![Installer](docs/screenshots/installer.png) |
-| **Browser tab (hovered)** | **File manager** |
-| ![Browser tab](docs/screenshots/browser-tab.png) | ![Files](docs/screenshots/files.png) |
+| ![Desktop](docs/screenshots/desktop.png) | ![Sign-in screen *](docs/screenshots/login.png) |
+
+| **Browser tab, hovered *** | **Recycle Bin with files** |
+|---|---|
+| ![Browser tab, hovered *](docs/screenshots/browser-tab.png) | ![Recycle Bin with files](docs/screenshots/recycle-bin-full.png) |
+
+| **Firefox** | **Tor Browser** |
+|---|---|
+| ![Firefox](docs/screenshots/firefox.png) | ![Tor Browser](docs/screenshots/tor-browser.png) |
+
+| **Claude, before installing** | **File Explorer** |
+|---|---|
+| ![Claude, before installing](docs/screenshots/claude.png) | ![File Explorer](docs/screenshots/files.png) |
+
+| **CyberDeck** | **NexShare (LocalSend)** |
+|---|---|
+| ![CyberDeck](docs/screenshots/cyberdeck.png) | ![NexShare (LocalSend)](docs/screenshots/nexshare.png) |
+
+| **Terminal** | **Boot menu** |
+|---|---|
+| ![Terminal](docs/screenshots/terminal.png) | ![Boot menu](docs/screenshots/boot-menu.png) |
+
+| **Installer welcome *** | **Country and time zone **** |
+|---|---|
+| ![Installer welcome *](docs/screenshots/installer.png) | ![Country and time zone **](docs/screenshots/installer-location-preview.png) |
+
+**Account setup \*\***
+
+![Account setup](docs/screenshots/installer-account-preview.png)
+
+\* Taken while testing the build 6 fixes. \*\* Preview of the installer theme rendered on Ubuntu.
 
 ## Get it
 Download `thryvex.img` from [Releases](../../releases). A release marked **Pre-release** did not pass the boot test.

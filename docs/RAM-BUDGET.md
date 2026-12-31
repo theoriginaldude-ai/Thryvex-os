@@ -5,6 +5,7 @@
 |---|---|---|
 | 1 | 401 | |
 | 3 | 365 | before the desktop icons were added |
+| 8 | 401 | with desktop icons and browser tab |
 
 ## Original estimate by part (not measurements)
 

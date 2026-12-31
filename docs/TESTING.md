@@ -2,6 +2,12 @@
 
 "Passed" means it was observed working. Anything not listed should be treated as untested.
 
+## Automated boot test, build 8 (31 December 2026)
+Passed: desktop, panel, firewall, system identity, desktop icons, Recycle Bin, browser tab; terminal, CyberDeck,
+file manager, LocalSend, Claude prompt, installer (modules load), Firefox and Tor Browser open.
+Idle memory 401 MiB; with Firefox 982 MiB, with Tor Browser 1282 MiB (2 GiB VM).
+Tor Browser was opened but not connected to the Tor network.
+
 ## Installation to disk (29 December 2026, build 3, emulated BIOS PC, no encryption)
 
 | Check | Result |
@@ -23,4 +29,4 @@ Installer starts; sign-in screen accepts the right password and refuses a wrong 
 ## Not tested yet
 Installing with a fixed build, disk encryption, automatic login, UEFI installation, Secure Boot, real hardware,
 VirtualBox, VMware, Wi-Fi, Bluetooth, file transfer between devices, installing CyberDeck tools,
-installing Claude, browsing with Tor, automatic updates.
+installing Claude, connecting through Tor, automatic updates.
