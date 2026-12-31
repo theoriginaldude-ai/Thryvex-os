@@ -23,7 +23,7 @@ It is an early preview (v0.1): try it in a virtual machine, not on a computer wh
 ## Screenshots
 From the build 8 boot test in a virtual machine, unless noted.
 
-| **Desktop** | **Sign-in screen *** |
+| **Desktop** | **Sign-in screen ** |
 |---|---|
 | ![Desktop](docs/screenshots/desktop.png) | ![Sign-in screen *](docs/screenshots/login.png) |
 
