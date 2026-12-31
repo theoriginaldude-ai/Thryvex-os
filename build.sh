@@ -11,7 +11,7 @@ grep -q '^VERSION_CODENAME=trixie' /etc/os-release || { echo "build needs Debian
 [ "$(id -u)" = 0 ] || { echo "run as root"; exit 1; }
 
 apt-get update
-apt-get install -y --no-install-recommends live-build curl ca-certificates librsvg2-bin dpkg-dev xorriso fonts-dejavu-core gpg xz-utils
+apt-get install -y --no-install-recommends live-build curl ca-certificates librsvg2-bin dpkg-dev xorriso fonts-dejavu-core gpg gpg-agent xz-utils
 
 # Official LocalSend release, pinned by checksum.
 mkdir -p cache/dl config/packages.chroot out
