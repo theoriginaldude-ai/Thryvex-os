@@ -20,3 +20,9 @@ Layers: `base.list` (system), `thryvex-base`, `thryvex-desktop`, `thryvex-apps` 
 tools from `thryvex/catalog.py`, installed on demand. All OS files live in our own paths (`/etc/thryvex`) so
 Debian upgrades do not collide with them. `scripts/make-repo.sh` builds a GPG-signed APT repository.
 No repository is hosted yet, so Thryvex packages do not update on installed systems. Debian updates do.
+
+## Built-in VPN
+Proton VPN, preinstalled from Proton's apt repository; the repository package is pinned by SHA-256.
+Chosen because it has a free plan without a data cap and an official Debian app. Costs: it needs a Proton
+account, and it adds a third-party repository. RiseupVPN (in Debian, no account) was rejected: a
+[November 2026 report](https://github.com/leapcode/bitmask-vpn/issues/24) says its built-in certificate expired.

@@ -210,6 +210,15 @@ class Installer(unittest.TestCase):
             xml.dom.minidom.parse(str(svg))
 
 
+class Vpn(unittest.TestCase):
+    def test_repository_package_is_pinned_and_panel_opens_the_app(self):
+        hook = (ROOT / "config/hooks/normal/0450-protonvpn.hook.chroot").read_text()
+        self.assertRegex(hook, r"SHA=[0-9a-f]{64}\n")
+        self.assertLess(hook.index("sha256sum -c"), hook.index("dpkg -i"))
+        bar = (ROOT / "packages/thryvex-desktop/etc/thryvex/waybar/config.jsonc").read_text()
+        self.assertIn('"on-click": "protonvpn-app"', bar)
+
+
 class Config(unittest.TestCase):
     def greetd(self, cmdline):
         with tempfile.TemporaryDirectory() as d:

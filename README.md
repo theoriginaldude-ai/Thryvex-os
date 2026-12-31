@@ -9,6 +9,7 @@ It is an early preview (v0.1): try it in a virtual machine, not on a computer wh
 
 ## Features
 - **Light desktop:** labwc (Wayland), a floating panel, app launcher, notifications, lock screen and four workspaces. 401 MiB used at idle in the build 8 test (QEMU, 2 vCPU, about 2 GiB RAM).
+- **Built-in VPN:** [Proton VPN](https://protonvpn.com/) is preinstalled; open it with **VPN** in the panel. It needs a free Proton account. *(Added after build 8; connecting is not yet tested.)*
 - **File Explorer, Recycle Bin and Claude** pinned to the desktop. The icons cannot be removed.
 - **Browser tab:** a small tab at the top right grows on hover and offers Firefox or Tor Browser, both included.
 - **Graphical sign-in screen**, falling back to a text one if it cannot start.

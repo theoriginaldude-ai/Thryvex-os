@@ -39,6 +39,7 @@ for entry in "terminal|kitty|-x kitty" "cyberdeck|thryvex-cyberdeck|-f bin/thryv
              "claude|thryvex-claude|-f bin/thryvex-claude" \
              "installer|calamares-install-debian|-x calamares" \
              "firefox|firefox-esr|-f firefox-esr" \
+             "vpn|protonvpn-app|-f protonvpn-app" \
              "tor|thryvex-tor-browser|-f tor-browser/Browser"; do
   name=${entry%%|*}; rest=${entry#*|}; cmd=${rest%%|*}; match=${rest#*|}
   runuser -u thryvex -- env $session_env "$cmd" >"/tmp/$name.log" 2>&1 &
@@ -47,6 +48,8 @@ for entry in "terminal|kitty|-x kitty" "cyberdeck|thryvex-cyberdeck|-f bin/thryv
   if [ "$name" = installer ] && grep -q 'failed modules are' /root/.cache/calamares/session.log 2>/dev/null; then
     echo "FAIL app installer could not load its modules"
     grep 'failed modules are' /root/.cache/calamares/session.log | tail -2
+  elif [ "$name" = vpn ] && grep -q Traceback /tmp/vpn.log; then
+    echo "FAIL app vpn raised an error"; tail -8 /tmp/vpn.log
   elif pgrep $match >/dev/null; then
     echo "OK app $name running, used_mib=$(used)"
   else

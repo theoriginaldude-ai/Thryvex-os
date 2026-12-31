@@ -29,4 +29,4 @@ Installer starts; sign-in screen accepts the right password and refuses a wrong 
 ## Not tested yet
 Installing with a fixed build, disk encryption, automatic login, UEFI installation, Secure Boot, real hardware,
 VirtualBox, VMware, Wi-Fi, Bluetooth, file transfer between devices, installing CyberDeck tools,
-installing Claude, connecting through Tor, automatic updates.
+installing Claude, connecting through Tor, signing in to and connecting with Proton VPN, automatic updates.
